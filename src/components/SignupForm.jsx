@@ -62,7 +62,7 @@ const SignupForm = ({ registerUser }) => {
 
       {/* Title */}
       <div className="text-center mb-8">
-        <h1 className="text-3xl font-semibold text-slate-800 tracking-tight">
+        <h1 className="text-3xl font-semibold text-[#0b1f3a] tracking-tight">
           Create Student Account
         </h1>
         <p className="text-slate-500 text-sm mt-2">
@@ -134,7 +134,7 @@ const SignupForm = ({ registerUser }) => {
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-slate-800 text-white py-3 rounded-xl font-medium tracking-wide hover:bg-slate-900 transition duration-300 shadow-lg hover:shadow-xl disabled:opacity-60"
+          className="w-full bg-[#0b1f3a] text-white py-3 rounded-xl font-medium tracking-wide hover:bg-[#112d4d] transition duration-300 shadow-lg hover:shadow-xl disabled:opacity-60"
         >
           {loading ? "Creating account..." : "Create Account"}
         </button>
@@ -145,7 +145,7 @@ const SignupForm = ({ registerUser }) => {
         Already have an account?{" "}
         <Link
           to="/login"
-          className="text-slate-800 font-medium hover:underline"
+          className="text-[#0b1f3a] font-medium hover:underline"
         >
           Sign in
         </Link>

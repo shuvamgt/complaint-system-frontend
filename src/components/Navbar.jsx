@@ -52,18 +52,32 @@ const Navbar = () => {
   // console.log("Navbar Rendered. User:", user);
   return (
     <>
-      <nav className="bg-slate-700 text-white p-4 flex justify-between">
-        <div className="font-bold text-lg">ComplaintMS</div>
-        <div className="flex gap-4">
-          {links[user != null ? user.role.toLowerCase() : 'visitor']?.map((link, index) => (
-            <NavLink key={index} to={link.path} title={link.name}>
-              {link.component}
-              {/* {link.name} */}
-            </NavLink>
-          ))}
-          {user && <button className="text-red-300" onClick={handleLogout} title="Logout">
-            <LogOut />
-          </button>}
+      <nav className="border-b border-[#0b1f3a]/15 bg-[#0b1f3a] text-white shadow-sm">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
+          <div className="text-lg font-bold tracking-wide">ComplaintMS</div>
+
+          <div className="flex items-center gap-2 sm:gap-3">
+            {links[user != null ? user.role.toLowerCase() : 'visitor']?.map((link, index) => (
+              <NavLink
+                key={index}
+                to={link.path}
+                title={link.name}
+                className="flex items-center justify-center rounded-lg px-2.5 py-2 text-white/90 transition hover:bg-white/10 hover:text-white sm:px-3"
+              >
+                {link.component}
+              </NavLink>
+            ))}
+
+            {user && (
+              <button
+                className="flex items-center justify-center rounded-lg px-2.5 py-2 text-white/90 transition hover:bg-white/10 hover:text-white sm:px-3"
+                onClick={handleLogout}
+                title="Logout"
+              >
+                <LogOut size={18} />
+              </button>
+            )}
+          </div>
         </div>
       </nav>
     </>

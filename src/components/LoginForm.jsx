@@ -53,7 +53,7 @@ const LoginForm = () => {
 
       {/* Logo / Title */}
       <div className="text-center mb-8">
-        <h1 className="text-3xl font-semibold text-slate-800 tracking-tight">
+        <h1 className="text-3xl font-semibold text-[#0b1f3a] tracking-tight">
           ComplaintMS
         </h1>
         <p className="text-slate-500 text-sm mt-2">
@@ -93,7 +93,7 @@ const LoginForm = () => {
         <button
           type="submit"
           onClick={handleSubmit}
-          className="w-full bg-slate-800 text-white py-3 rounded-xl font-medium tracking-wide hover:bg-slate-900 transition duration-300 shadow-lg hover:shadow-xl"
+          className="w-full bg-[#0b1f3a] text-white py-3 rounded-xl font-medium tracking-wide hover:bg-[#112d4d] transition duration-300 shadow-lg hover:shadow-xl"
         >
           Sign In
         </button>
@@ -104,14 +104,14 @@ const LoginForm = () => {
         Don’t have an account?{" "}
         <Link
           to={"/register"}
-          className="text-slate-800 font-medium hover:underline"
+          className="text-[#0b1f3a] font-medium hover:underline"
         >
           Create one
         </Link>
         <br />
         <Link
           to={"/forgot-password"}
-          className="text-slate-800 font-medium hover:underline ml-4"
+          className="text-[#0b1f3a] font-medium hover:underline ml-4"
         >
           Forgot Password?
         </Link>

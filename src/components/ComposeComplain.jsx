@@ -1,12 +1,15 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState,useContext } from "react";
 import { postComplain } from "../api/complain";
 import { fetchDepartments } from "../api/department.js";
+import alertContext from "../context/AlertContext.jsx";
 export default function ComposeComplain() {
   const [open, setOpen] = useState(false);
   const [department, setdepartment] = useState("");
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
   const [deptList,setDeptList] = useState([]);
+  const {setAlertOptions} = useContext(alertContext);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     // replace with real submit logic
@@ -18,8 +21,15 @@ export default function ComposeComplain() {
       setSubject("");
       setMessage("");
       setOpen(false);
+      setAlertOptions({
+            msg: "Complaint Filed.",
+        type: "success",
+      })
     } catch (error) {
-
+alertContextOptions.setAlertOptions({
+        msg: error.msg || "Failed to update complaint status.",
+        type: "error",
+      });
     }
 
     // clear after send (optional)
