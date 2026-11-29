@@ -9,7 +9,6 @@ import {
   Sparkles,
 } from "lucide-react";
 import userContext from "../context/UserContext";
-import ComposeComplain from "../components/ComposeComplain";
 import { getComplainCounts } from "../api/complain";
 
 const Dashboard = () => {
@@ -68,7 +67,7 @@ const Dashboard = () => {
   return (
     <div className="min-h-screen bg-[#f4f8fd] px-4 py-5 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl space-y-6">
-        <header className="overflow-hidden rounded-[26px] border border-[#0b1f3a]/10 bg-[#0b1f3a] p-6 text-white shadow-sm shadow-[#0b1f3a]/15 sm:p-8">
+        <header className="overflow-hidden rounded-[26px] bg-slate-700/90 border border-slate-100 p-6 text-white shadow-xl sm:p-8">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="space-y-4">
               <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.24em] text-white/90 ring-1 ring-white/15">
@@ -168,9 +167,7 @@ const Dashboard = () => {
           </div>
         </section>
 
-        <div className="w-full">
-          <ComposeComplain />
-        </div>
+       
       </div>
     </div>
   );

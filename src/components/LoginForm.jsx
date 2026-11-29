@@ -4,8 +4,10 @@ import { loginUser } from "../api/auth.js";
 import { Link } from "react-router-dom";
 import alertContext from "../context/AlertContext.jsx";
 import { useNavigate } from "react-router-dom";
+import Button from "./Button.jsx";
 const LoginForm = () => {
   const navigate = useNavigate();
+  const [submitStatus, setSubmitStatus] = useState(false);
   const { user, setUser } = useContext(userContext);
   const alertContextOptions = useContext(alertContext);
   const [formData, setFormData] = useState({
@@ -22,7 +24,7 @@ const LoginForm = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-
+      setSubmitStatus(true);
       let user = await loginUser(formData);
       setUser(user);
 
@@ -40,10 +42,13 @@ const LoginForm = () => {
       //   navigate("/user-dashboard");
       // }
     } catch (e) {
+  
       alertContextOptions.setAlertOptions({
         msg: e.msg,
         type: "error",
       });
+    }finally{
+      setSubmitStatus(false);
     }
   };
 
@@ -90,13 +95,8 @@ const LoginForm = () => {
         </div>
 
         {/* Button */}
-        <button
-          type="submit"
-          onClick={handleSubmit}
-          className="w-full bg-[#0b1f3a] text-white py-3 rounded-xl font-medium tracking-wide hover:bg-[#112d4d] transition duration-300 shadow-lg hover:shadow-xl"
-        >
-          Sign In
-        </button>
+        <Button event={handleSubmit} text ={submitStatus?"Signing In...":"Sign In"}/>
+        
       </form>
 
       {/* Footer */}

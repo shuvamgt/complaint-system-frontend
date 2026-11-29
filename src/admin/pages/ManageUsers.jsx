@@ -1,31 +1,81 @@
 import { useEffect, useState, useContext } from "react";
-import { Search, Filter, Trash } from "lucide-react";
+import { Search, Filter, Trash, UserPlus } from "lucide-react";
 import userContext from "../../context/UserContext";
-import { fetchAllUsers } from "../../api/admin";
-import { deleteUserById } from "../../api/admin";
+import { fetchAllUsers, deleteUserById, createUserByAdmin } from "../../api/admin";
 import alertContext from "../../context/AlertContext";
+
 export default function ManageUsers() {
   const [users, setUsers] = useState([]);
   const [search, setSearch] = useState("");
   const [roleFilter, setRoleFilter] = useState("All");
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
+    email: "",
+    password: "",
+    confirmPassword: "",
+    role: "Student",
+  });
+
   const userState = useContext(userContext);
   const { setAlertOptions } = useContext(alertContext);
-  useEffect(() => {
-    // TODO: Replace with your backend API
-    const fetchUsers = async () => {
-      try {
-        const res = await fetchAllUsers();
-        console.log("Fetched users:", res.data);
-        setUsers(res);
-      } catch (error) {
-        console.log(error);
-      }
-    };
 
+  const fetchUsers = async () => {
+    try {
+      const res = await fetchAllUsers();
+      setUsers(res || []);
+    } catch (error) {
+      console.log(error);
+      setUsers([]);
+    }
+  };
+
+  useEffect(() => {
     fetchUsers();
   }, []);
-  const deleteUser = async (userId) => {
 
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleCreateUser = async () => {
+    if (!formData.firstName.trim() || !formData.lastName.trim() || !formData.email.trim() || !formData.password) {
+      setAlertOptions({ msg: "Please fill in all required fields.", type: "error" });
+      return;
+    }
+
+    if (formData.password !== formData.confirmPassword) {
+      setAlertOptions({ msg: "Passwords do not match.", type: "error" });
+      return;
+    }
+
+    try {
+      setLoading(true);
+      await createUserByAdmin(formData);
+      setAlertOptions({ msg: "User created successfully.", type: "success" });
+      setFormData({
+        firstName: "",
+        lastName: "",
+        email: "",
+        password: "",
+        confirmPassword: "",
+        role: "Student",
+      });
+      setIsModalOpen(false);
+      await fetchUsers();
+    } catch (error) {
+      setAlertOptions({ msg: error?.msg || "Failed to create user.", type: "error" });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const deleteUser = async (userId) => {
     if (userId === userState.user.userId) {
       setAlertOptions({
         msg: "You cannot delete your own account.",
@@ -33,6 +83,7 @@ export default function ManageUsers() {
       });
       return;
     }
+
     try {
       await deleteUserById(userId);
       setUsers((prev) => prev.filter((u) => u._id !== userId));
@@ -50,56 +101,53 @@ export default function ManageUsers() {
   };
 
   const filteredUsers = users?.filter((singleUser) => {
-
     const matchesSearch =
-      singleUser.firstname.toLowerCase().includes(search.toLowerCase()) ||
-      singleUser.lastname.toLowerCase().includes(search.toLowerCase()) ||
-      singleUser.email.toLowerCase().includes(search.toLowerCase());
-
+      (singleUser.firstname || "").toLowerCase().includes(search.toLowerCase()) ||
+      (singleUser.lastname || "").toLowerCase().includes(search.toLowerCase()) ||
+      (singleUser.email || "").toLowerCase().includes(search.toLowerCase());
 
     if (userState.user.role !== "Super Admin" && singleUser.role === "Super Admin") {
       return false;
     }
 
-    const matchesRole =
-      roleFilter === "All" || singleUser.role === roleFilter;
-
+    const matchesRole = roleFilter === "All" || singleUser.role === roleFilter;
     return matchesSearch && matchesRole;
   });
-  return (
-    <div className="flex min-h-screen bg-gradient-to-br from-slate-100 via-slate-200 to-slate-300">
-      <div className="flex-1 p-8">
 
-        {/* Header */}
-        <div className="mb-6">
-          <h1 className="text-3xl font-bold text-slate-800">
-            Manage Users
-          </h1>
-          <p className="text-slate-600">
-            View and manage all system users (Admin, Staff, Students)
-          </p>
+  return (
+    <div className="flex min-h-screen bg-[#f4f8fd]">
+      <div className="flex-1 p-8">
+        <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div>
+            <h1 className="text-3xl font-bold text-slate-800">Manage Users</h1>
+            <p className="text-slate-600">View and manage all system users (Admin, Staff, Students)</p>
+          </div>
+
+          <button
+            onClick={() => setIsModalOpen(true)}
+            className="inline-flex items-center gap-2 rounded-2xl bg-[#0b1f3a] px-5 py-3 font-medium text-white transition hover:bg-[#112d4d]"
+          >
+            <UserPlus size={18} />
+            Add User
+          </button>
         </div>
 
-        {/* Filters */}
-        <div className="bg-white p-4 rounded-2xl shadow-md flex flex-col md:flex-row justify-between gap-4 mb-6">
-
-          {/* Search */}
-          <div className="flex items-center gap-2 border rounded-xl px-3 py-2 w-full md:w-1/2">
+        <div className="mb-6 flex flex-col gap-4 rounded-2xl bg-white p-4 shadow-md shadow-slate-200/60 md:flex-row md:items-center md:justify-between">
+          <div className="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 w-full md:w-1/2">
             <Search size={18} className="text-slate-500" />
             <input
               type="text"
               placeholder="Search by name or email..."
-              className="outline-none w-full"
+              className="w-full border-0 bg-transparent outline-none text-slate-700"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
           </div>
 
-          {/* Role Filter */}
-          <div className="flex items-center gap-2 border rounded-xl px-3 py-2">
+          <div className="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2">
             <Filter size={18} className="text-slate-500" />
             <select
-              className="outline-none bg-transparent"
+              className="bg-transparent outline-none text-slate-700"
               value={roleFilter}
               onChange={(e) => setRoleFilter(e.target.value)}
             >
@@ -111,75 +159,55 @@ export default function ManageUsers() {
           </div>
         </div>
 
-        {/* Table */}
-        <div className="bg-white rounded-2xl shadow-lg overflow-hidden">
+        <div className="overflow-hidden rounded-2xl bg-white shadow-lg shadow-slate-200/60">
           <table className="w-full text-left">
-            <thead className="bg-slate-800 text-white">
+            <thead className="bg-[#0b1f3a] text-white">
               <tr>
                 <th className="p-4">#</th>
                 <th className="p-4">Full Name</th>
                 <th className="p-4">Email</th>
                 <th className="p-4">Role</th>
-                {/* <th className="p-4">Status</th> */}
                 <th className="p-4">Actions</th>
               </tr>
             </thead>
             <tbody>
               {filteredUsers?.length > 0 ? (
                 filteredUsers?.map((user, index) => (
-                  <tr
-                    key={user._id}
-                    className="border-b hover:bg-slate-100 transition"
-                  >
-                    <td className="p-4">{index + 1}</td>
-                    <td className="p-4 font-medium">
+                  <tr key={user._id} className="border-b border-slate-200 transition hover:bg-slate-50">
+                    <td className="p-4 text-slate-700">{index + 1}</td>
+                    <td className="p-4 font-medium text-slate-800">
                       {user.firstname} {user.lastname}
                     </td>
-                    <td className="p-4">{user.email}</td>
+                    <td className="p-4 text-slate-700">{user.email}</td>
                     <td className="p-4">
                       <span
-                        className={`px-3 py-1 rounded-full text-sm font-semibold ${user.role === "Admin"
-                          ? "bg-purple-100 text-purple-700"
-                          : user.role === "Staff"
-                            ? "bg-blue-100 text-blue-700"
-                            : "bg-green-100 text-green-700"
-                          }`}
+                        className={`rounded-full px-3 py-1 text-sm font-semibold ${
+                          user.role === "Admin"
+                            ? "bg-purple-100 text-purple-700"
+                            : user.role === "Staff"
+                              ? "bg-blue-100 text-blue-700"
+                              : "bg-green-100 text-green-700"
+                        }`}
                       >
                         {user.role}
                       </span>
                     </td>
-                    {/* <td className="p-4">
-                      <span
-                        className={`px-3 py-1 rounded-full text-sm ${user.isActive
-                          ? "bg-green-100 text-green-700"
-                          : "bg-red-100 text-red-700"
-                          }`}
-                      >
-                        {user.isActive ? "Active" : "Inactive"}
-                      </span>
-                    </td> */}
                     <td className="p-4">
-                      {userState.user.role === "Admin" && user.role === "Super Admin" ? "" :
+                      {userState.user.role === "Admin" && user.role === "Super Admin" ? null : (
                         <button
-                          onClick={() => {
-                            let userId = user._id;
-                            deleteUser(userId);
-                          }}
-                          className="flex items-center gap-2 bg-red-100 hover:bg-red-200 text-red-600 px-3 py-1 rounded-lg text-sm font-medium transition"
+                          onClick={() => deleteUser(user._id)}
+                          className="flex items-center gap-2 rounded-lg bg-red-100 px-3 py-1 text-sm font-medium text-red-600 transition hover:bg-red-200"
                         >
                           <Trash size={16} />
                           Delete
                         </button>
-                      }
+                      )}
                     </td>
                   </tr>
                 ))
               ) : (
                 <tr>
-                  <td
-                    colSpan="5"
-                    className="text-center p-6 text-slate-500"
-                  >
+                  <td colSpan="5" className="p-6 text-center text-slate-500">
                     No users found.
                   </td>
                 </tr>
@@ -188,6 +216,84 @@ export default function ManageUsers() {
           </table>
         </div>
       </div>
+
+      {isModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4">
+          <div className="w-full max-w-xl rounded-3xl bg-white p-6 shadow-2xl">
+            <h2 className="mb-5 text-2xl font-bold text-slate-900">Add User</h2>
+
+            <div className="grid gap-4 md:grid-cols-2">
+              <input
+                type="text"
+                name="firstName"
+                placeholder="First Name"
+                value={formData.firstName}
+                onChange={handleChange}
+                className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none transition focus:border-[#0b1f3a] focus:bg-white"
+              />
+              <input
+                type="text"
+                name="lastName"
+                placeholder="Last Name"
+                value={formData.lastName}
+                onChange={handleChange}
+                className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none transition focus:border-[#0b1f3a] focus:bg-white"
+              />
+              <input
+                type="email"
+                name="email"
+                placeholder="Email"
+                value={formData.email}
+                onChange={handleChange}
+                className="md:col-span-2 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none transition focus:border-[#0b1f3a] focus:bg-white"
+              />
+              <input
+                type="password"
+                name="password"
+                placeholder="Password"
+                value={formData.password}
+                onChange={handleChange}
+                className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none transition focus:border-[#0b1f3a] focus:bg-white"
+              />
+              <input
+                type="password"
+                name="confirmPassword"
+                placeholder="Confirm Password"
+                value={formData.confirmPassword}
+                onChange={handleChange}
+                className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none transition focus:border-[#0b1f3a] focus:bg-white"
+              />
+              <select
+                name="role"
+                value={formData.role}
+                onChange={handleChange}
+                className="md:col-span-2 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none transition focus:border-[#0b1f3a] focus:bg-white"
+              >
+                <option value="Student">Student</option>
+                <option value="Admin">Admin</option>
+                <option value="Staff">Staff</option>
+              </select>
+            </div>
+
+            <div className="mt-6 flex justify-end gap-2">
+              <button
+                onClick={() => setIsModalOpen(false)}
+                className="rounded-xl border border-slate-200 px-4 py-2.5 font-medium text-slate-600 transition hover:bg-slate-100"
+              >
+                Cancel
+              </button>
+
+              <button
+                onClick={handleCreateUser}
+                disabled={loading}
+                className="rounded-xl bg-[#0b1f3a] px-4 py-2.5 font-medium text-white transition hover:bg-[#112d4d] disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {loading ? "Creating..." : "Create User"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

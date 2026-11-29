@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useEffect, useState, useContext } from "react";
+import Button from "../../components/Button.jsx"
 import {
   Building2,
   CheckCircle2,
@@ -101,7 +102,7 @@ export default function Dashboard({ user }) {
   return (
     <>
       {open && (
-        <div className="fixed inset-0 z-10 flex items-center justify-center bg-slate-950/40">
+        <div className="fixed inset-0 z-10 flex items-center justify-center bg-white">
           <div className="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl">
             <h2 className="mb-4 text-2xl font-bold text-slate-900">Create Department</h2>
 
@@ -168,32 +169,7 @@ export default function Dashboard({ user }) {
           ))}
         </section>
 
-        <div className="rounded-[28px] border border-slate-200 bg-white p-6 shadow-lg shadow-slate-200/60">
-          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <div>
-              <p className="text-sm font-medium text-slate-500">Quick actions</p>
-              <h2 className="mt-1 text-2xl font-bold text-slate-900">Operations</h2>
-            </div>
-          </div>
-
-          <div className="mt-6 flex flex-wrap gap-4">
-            <Link
-              className="inline-flex items-center gap-2 rounded-2xl bg-[#0b1f3a] px-5 py-3 font-medium text-white transition hover:bg-[#112d4d]"
-              to="/change-password"
-            >
-              <LockKeyhole size={18} />
-              Change Password
-            </Link>
-
-            <button
-              onClick={() => setOpen(true)}
-              className="inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-slate-50 px-5 py-3 font-medium text-slate-700 transition hover:bg-slate-100"
-            >
-              <Building2 size={18} />
-              Add Department
-            </button>
-          </div>
-        </div>
+       
       </div>
     </>
   );

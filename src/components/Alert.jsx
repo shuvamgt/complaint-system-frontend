@@ -22,7 +22,7 @@ const Alert = () => {
   }, [alertOptions]);
   return (
     <div
-      className={`absolute top-6 ${!hidden ? "block" : "hidden"
+      className={`absolute top-6 z-[60] ${!hidden ? "block" : "hidden"
         } px-4 py-3  text-sm rounded-lg shadow-xl translate-x-10 transition-all duration-300
         ${styles[alertOptions.type]}`}
     >

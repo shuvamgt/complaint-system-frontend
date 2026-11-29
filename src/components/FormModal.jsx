@@ -2,14 +2,14 @@ import { useEffect, useState,useContext } from "react";
 import { postComplain } from "../api/complain";
 import { fetchDepartments } from "../api/department.js";
 import alertContext from "../context/AlertContext.jsx";
-export default function ComposeComplain() {
-  const [open, setOpen] = useState(false);
+import Button from "./Button.jsx";
+export default function FormModal({setShowComplainForm}) {
   const [department, setdepartment] = useState("");
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
   const [deptList,setDeptList] = useState([]);
   const {setAlertOptions} = useContext(alertContext);
-
+  const [attachment, setAttachment] = useState(null);
   const handleSubmit = async (e) => {
     e.preventDefault();
     // replace with real submit logic
@@ -20,7 +20,6 @@ export default function ComposeComplain() {
       setdepartment("");
       setSubject("");
       setMessage("");
-      setOpen(false);
       setAlertOptions({
             msg: "Complaint Filed.",
         type: "success",
@@ -43,20 +42,23 @@ alertContextOptions.setAlertOptions({
       handleFetchDepartment();
     }
   },[]);
+  const handleFileSelect = ()=>{
+    
+  }
 
-  return <div className="fixed bottom-4 right-4 left-4 md:left-auto md:w-[420px] z-50">
-    {open ? (
-      <div className="bg-white rounded-2xl shadow-xl border border-gray-200 flex flex-col max-h-[90vh]">
+  return <div className="w-screen h-screen bg-white/85 absolute top-0 flex justify-center items-center">
+    { 
+      <div className="bg-white rounded-2xl shadow-2xl shadow-gray-300 flex flex-col h-[90vh] max-h-[90vh] w-[90vh] ">
 
         {/* Header */}
-        <div className="flex items-center justify-between px-4 py-3 bg-gray-100 border-b sticky top-0 z-10">
+        <div className="flex items-center justify-between px-4 py-3 border-b-gray-200 border-b sticky top-0 z-10">
           <h3 className="text-sm font-semibold text-gray-800">
             New Complaint
           </h3>
           <button
             type="button"
-            onClick={() => setOpen(false)}
-            className="p-2 rounded-full hover:bg-gray-200 transition"
+            onClick={() => setShowComplainForm(prev=> !prev)}
+            className="p-2 rounded-full hover:text-5xl cursor-pointer transition font-extrabold text-4xl"
           >
             ✕
           </button>
@@ -70,7 +72,7 @@ alertContextOptions.setAlertOptions({
           {/* department */}
           <div>
             <label className="block text-xs font-semibold text-gray-700">
-              department
+              Department
             </label>
             <select
               value={department}
@@ -110,10 +112,26 @@ alertContextOptions.setAlertOptions({
               className="w-full resize-none text-sm focus:outline-none border border-gray-200 rounded-md p-2 focus:ring-2 focus:ring-indigo-300"
             />
           </div>
+            <label className="font-semibold text-sm">Attachments:</label>
+          <div className="flex justify-start items-center gap-5">
+           <p>No file choosen</p>
+            <input type="file" name="attachment" id="" className="hidden"/>
+            <img src={""} className="w-50 h-50" alt="" />
+           <button
+            type="button"
+            onClick={() => {
+              
+            }}
+            className="text-sm text-gray-500 transition border-gray-400 border px-8 py-1 rounded-4xl hover:bg-gray-500 hover:text-white"
+          >
+            Select a file
+          </button>
+
+          </div>
         </form>
 
         {/* Footer */}
-        <div className="flex items-center justify-between px-4 py-2 border-t bg-white sticky bottom-0 z-10">
+        <div className="flex items-center justify-between px-4 py-4 bg-white sticky bottom-0 z-10">
           <button
             type="button"
             onClick={() => {
@@ -121,28 +139,18 @@ alertContextOptions.setAlertOptions({
               setSubject("");
               setMessage("");
             }}
-            className="text-sm text-gray-500 hover:text-gray-700 transition"
+            className="text-sm text-gray-500 transition border-gray-400 border px-8 py-2 rounded-4xl hover:bg-gray-500 hover:text-white"
           >
             Discard
           </button>
 
-          <button
-            onClick={handleSubmit}
-            className="bg-indigo-600 text-white text-sm px-5 py-1.5 rounded-full shadow hover:bg-indigo-700 transition"
-          >
-            Send
-          </button>
+<Button
+event={handleSubmit}
+text= {"Submit Complaint"}
+/>
         </div>
       </div>
-    ) : (
-      /* Floating Compose Button */
-      <button
-        onClick={() => setOpen(true)}
-        className="ml-auto bg-indigo-600 text-white px-5 py-3 rounded-full shadow-lg hover:bg-indigo-700 flex items-center gap-2 transition"
-      >
-        ✏️ <span className="hidden sm:inline">Compose</span>
-      </button>
-    )}
+   }
   </div>
 
 

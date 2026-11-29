@@ -1,15 +1,18 @@
 import Navbar from "./components/Navbar";
 import AppRoutes from "./routes/AppRoutes";
+import Settings from "./components/Settings.jsx"
+import FormModal from "./components/FormModal.jsx"
 import Alert from "./components/Alert";
 import { useContext, useEffect, useState } from "react";
 import userContext from "./context/UserContext";
-import { useNavigate } from "react-router-dom";
+import { Form, useNavigate } from "react-router-dom";
 import { fetchUser } from "./api/auth.js";
 const App = () => {
   const { user, setUser } = useContext(userContext);
   const [authCheck, setAuthCheck] = useState(false);
+  const [openSettings,setOpenSettings] = useState(false);
   const navigate = useNavigate();
-
+  
   useEffect(() => {
     if (user === null) {
       fetchUser().then((user) => {
@@ -33,9 +36,11 @@ const App = () => {
   if (!authCheck) return null;
   return (
     <>
-      <Navbar />
       <Alert />
+      <Navbar setOpenSettings={setOpenSettings} />
       <AppRoutes />
+     {openSettings ? <Settings
+     setOpenSettings ={setOpenSettings}/>:""}
     </>
   );
 };

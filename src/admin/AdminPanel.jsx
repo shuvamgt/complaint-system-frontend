@@ -1,5 +1,5 @@
 import { useState, useContext, useEffect } from "react";
-
+import {Outlet} from "react-router-dom"
 import SidePanel from "./components/SidePanel.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import ManageStaff from "./pages/ManageStaff.jsx";
@@ -44,7 +44,7 @@ export default function AdminPanel() {
   }, [user]);
 
   return typeof user?.role === "string" && (user.role === "Admin" || user.role === "Super Admin") ? (
-    <div className="flex min-h-screen bg-slate-100 text-slate-800">
+    <div className="flex min-h-screen bg-white text-slate-800">
       <SidePanel
         activePage={activePage}
         setActivePage={setActivePage}
@@ -62,7 +62,9 @@ export default function AdminPanel() {
         </div>
 
         <main className="flex-1 bg-[#f4f9ff] p-4 md:p-8">
-          {renderPage()}
+          
+
+      {renderPage()}
         </main>
       </div>
     </div>

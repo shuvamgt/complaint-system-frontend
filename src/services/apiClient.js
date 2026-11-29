@@ -33,7 +33,7 @@ const apiRequest = async ({ method, url, data, params }) => {
     });
     return response.data;
   } catch (error) {
-    console.log("Something went wrong");
+    console.log(error.response);
     throw error.response?.data || { message: "Something went wrong" };
   }
 };

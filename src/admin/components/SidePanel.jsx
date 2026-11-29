@@ -35,7 +35,7 @@ export default function SidePanel({
       )}
 
       <aside
-        className={`fixed top-0 left-0 z-50 h-full border-r border-[#0b1f3a]/10 bg-white shadow-sm transition-all duration-300 md:static ${
+        className={`fixed top-0 left-0 z-50 h-screen border-r border-[#0b1f3a]/10 bg-white shadow-sm transition-all duration-300 md:static flex flex-col ${
           collapsed ? "w-24" : "w-72"
         } ${sidebarOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"}`}
       >

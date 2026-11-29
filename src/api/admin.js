@@ -44,6 +44,27 @@ export const createAdmin = async (adminData) => {
   }
 }
 
+export const createUserByAdmin = async (userData) => {
+  try {
+    const data = await apiRequest({
+      method: "POST",
+      url: "/auth/signup",
+      data: {
+        firstName: userData.firstName,
+        lastName: userData.lastName,
+        email: userData.email,
+        password: userData.password,
+        confirmPassword: userData.confirmPassword,
+        role: userData.role,
+      },
+    });
+    return data;
+  } catch (error) {
+    console.log(error);
+    throw error;
+  }
+};
+
 export const deleteUserById = async (userId) => {
   try {
     const data = await apiRequest({

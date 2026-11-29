@@ -2,7 +2,7 @@ import Homepage from "../pages/Homepage";
 import Loginpage from "../pages/Loginpage";
 import NotFound from "../pages/NotFound";
 import Registerpage from "../pages/Registerpage";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route , Outlet} from "react-router-dom";
 import { useContext } from "react";
 import Dashboard from "../pages/Dashboard";
 import userContext from "../context/UserContext";
@@ -62,13 +62,16 @@ const AppRoutes = () => {
           }
         />
         <Route
-          path={"/admin"}
+         
           element={
             <RoleRoute allowedRoles={["Super Admin", "Admin"]} user={user}>
-              <AdminPanel />
+            <Outlet/>
             </RoleRoute>
           }
-        />
+        >
+<Route  path={"/admin"} element={<AdminPanel/>}/>
+<Route path={"/admin/complaints"} element={<View/>}/>
+        </Route>
 
         <Route path={"/register"} element={<Registerpage />} />
 

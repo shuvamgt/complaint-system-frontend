@@ -31,3 +31,19 @@ export const addDepartment = async (formData) => {
     throw error;
   }
 }
+export const deleteDepartment = async (departmentId) => {
+  try {
+    const data = await apiRequest(
+      {
+        method: "DELETE",
+        url: `/department/delete/${departmentId}`,
+      }
+    );
+
+    return data;
+  } catch (error) {
+    throw error;
+  }
+
+  
+}
