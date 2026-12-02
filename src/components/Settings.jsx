@@ -49,11 +49,14 @@ const Settings = ({ setOpenSettings }) => {
     const firstName = formData.firstName.trim();
     const lastName = formData.lastName.trim();
     const email = formData.email.trim();
-
+    
     if (firstName) details.firstName = firstName;
     if (lastName) details.lastName = lastName;
     if (email) details.email = email;
-
+if (firstName === user?.firstName) delete details.firstName;
+    if (lastName === user?.lastName) delete details.lastName;
+    if (email === user?.email) delete details.email;
+    console.log("Details to update:", details);
     if (Object.keys(details).length === 0) {
       setAlertOptions({
         msg: "Please provide at least one field: first name, last name, or email.",
