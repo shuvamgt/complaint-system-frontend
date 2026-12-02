@@ -20,7 +20,6 @@ const LoginForm = () => {
       [e.target.name]: e.target.value,
     });
   };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
@@ -32,17 +31,10 @@ const LoginForm = () => {
         msg: "User Logged In.",
         type: "success",
       });
-
       if (user.role === 'Admin' || user.role === 'Staff') {
-
-
         navigate("/admin");
       }
-      // else if (user.role === 'Student') {
-      //   navigate("/user-dashboard");
-      // }
     } catch (e) {
-  
       alertContextOptions.setAlertOptions({
         msg: e.msg,
         type: "error",
