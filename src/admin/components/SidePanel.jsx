@@ -35,7 +35,7 @@ export default function SidePanel({
       )}
 
       <aside
-        className={`fixed top-0 left-0 z-50 h-screen border-r border-[#0b1f3a]/10 bg-white shadow-sm transition-all duration-300 md:static flex flex-col ${
+        className={`fixed top-0 left-0 z-50 h-screen border-r border-[#0b1f3a]/10 transition-all duration-300 md:static flex flex-col ${
           collapsed ? "w-24" : "w-72"
         } ${sidebarOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"}`}
       >
@@ -54,7 +54,7 @@ export default function SidePanel({
 
           <button
             onClick={() => setCollapsed(!collapsed)}
-            className="hidden h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 transition hover:bg-slate-100 md:flex"
+            className="hidden h-9 w-9 items-center justify-center rounded-xl border bg-slate-50 text-slate-600 transition hover:bg-slate-100 md:flex"
           >
             {collapsed ? "→" : "←"}
           </button>
@@ -88,10 +88,10 @@ export default function SidePanel({
                   setActivePage(item.key);
                   setSidebarOpen(false);
                 }}
-                className={`flex w-full items-center gap-3 rounded-2xl px-3 py-3 text-left transition-all duration-200 ${
+                className={`flex w-full items-center gap-3 rounded-2xl px-3 py-3 text-left transition-all ${
                   isActive
-                    ? "bg-[#edf5ff] text-[#0b1f3a] border border-[#0b1f3a]/15"
-                    : "text-slate-700 hover:bg-slate-50"
+                    ? "bg-[#edf5ff] text-[#0b1f3a]"
+                    : "text-slate-700"
                 } ${collapsed ? "justify-center" : ""}`}
               >
                 <Icon size={18} />

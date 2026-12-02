@@ -1,14 +1,16 @@
 import { useEffect, useState, useContext } from "react";
-import { Search, Filter, Trash, UserPlus } from "lucide-react";
+import { Search, Filter, UserPlus, Building2, Trash } from "lucide-react";
 import userContext from "../../context/UserContext";
 import { fetchAllUsers, deleteUserById, createUserByAdmin } from "../../api/admin";
 import alertContext from "../../context/AlertContext";
+import AssignDepartment from "../components/AssignDepartment";
 
 export default function ManageUsers() {
   const [users, setUsers] = useState([]);
   const [search, setSearch] = useState("");
   const [roleFilter, setRoleFilter] = useState("All");
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [assignUser, setAssignUser] = useState(null);
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     firstName: "",
@@ -98,6 +100,14 @@ export default function ManageUsers() {
         type: "error",
       });
     }
+  };
+
+  const handleDepartmentAssigned = (userId, deptId) => {
+    setUsers((prev) =>
+      prev.map((singleUser) =>
+        singleUser._id === userId ? { ...singleUser, deptId } : singleUser
+      )
+    );
   };
 
   const filteredUsers = users?.filter((singleUser) => {
@@ -192,15 +202,27 @@ export default function ManageUsers() {
                         {user.role}
                       </span>
                     </td>
-                    <td className="p-4">
+                    <td className="p-4 flex gap-1">
                       {userState.user.role === "Admin" && user.role === "Super Admin" ? null : (
+                        <>
                         <button
                           onClick={() => deleteUser(user._id)}
                           className="flex items-center gap-2 rounded-lg bg-red-100 px-3 py-1 text-sm font-medium text-red-600 transition hover:bg-red-200"
-                        >
+                          title="Delete User"
+                          >
                           <Trash size={16} />
-                          Delete
+                      
                         </button>
+                        {user.role !== "Student" ? 
+                        <button
+                          onClick={() => setAssignUser(user)}
+                          className="flex items-center gap-2 rounded-lg bg-gray-100 px-3 py-1 text-sm font-medium text-gray-600 transition hover:bg-gray-200"
+                          title="Assign Department"
+                          >
+                          <Building2 size={16} />
+                         
+                        </button>:""}
+                          </>
                       )}
                     </td>
                   </tr>
@@ -293,6 +315,14 @@ export default function ManageUsers() {
             </div>
           </div>
         </div>
+      )}
+
+      {assignUser && (
+        <AssignDepartment
+          user={assignUser}
+          onClose={() => setAssignUser(null)}
+          onAssigned={handleDepartmentAssigned}
+        />
       )}
     </div>
   );

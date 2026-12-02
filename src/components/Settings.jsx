@@ -3,7 +3,7 @@ import { Check, LoaderCircle, Pencil, X } from "lucide-react";
 import Input from "./Input";
 import userContext from "../context/UserContext";
 import alertContext from "../context/AlertContext";
-import { updateUserProfile } from "../api/auth";
+import { updateUserProfile } from "../api/user";
 
 const Settings = ({ setOpenSettings }) => {
   const { user, setUser } = useContext(userContext);
@@ -45,14 +45,20 @@ const Settings = ({ setOpenSettings }) => {
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    const details = {
-      firstName: formData.firstName.trim(),
-      lastName: formData.lastName.trim(),
-      email: formData.email.trim(),
-    };
+    const details = {};
+    const firstName = formData.firstName.trim();
+    const lastName = formData.lastName.trim();
+    const email = formData.email.trim();
 
-    if (!details.firstName || !details.lastName || !details.email) {
-      setAlertOptions({ msg: "Please fill in all required fields.", type: "error" });
+    if (firstName) details.firstName = firstName;
+    if (lastName) details.lastName = lastName;
+    if (email) details.email = email;
+
+    if (Object.keys(details).length === 0) {
+      setAlertOptions({
+        msg: "Please provide at least one field: first name, last name, or email.",
+        type: "error",
+      });
       return;
     }
 
@@ -60,7 +66,7 @@ const Settings = ({ setOpenSettings }) => {
       setSaving(true);
       const response = await updateUserProfile(details);
       setUser((previous) => ({ ...previous, ...details }));
-      setFormData(details);
+      setFormData((previous) => ({ ...previous, ...details }));
       setIsEditing(false);
       setAlertOptions({
         msg: response?.msg || "Profile updated successfully.",

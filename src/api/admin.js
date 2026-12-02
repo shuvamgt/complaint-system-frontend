@@ -78,6 +78,20 @@ export const deleteUserById = async (userId) => {
   }
 }
 
+export const assignDepartmentToUser = async (userId, deptId) => {
+  try {
+    const data = await apiRequest({
+      method: "PUT",
+      url: `${API_BASE_URL}/assign-department/${userId}`,
+      data: { deptId },
+    });
+    return data;
+  } catch (error) {
+    console.log(error);
+    throw error;
+  }
+};
+
 export const fetchStats = async () => {
   try {
     const data = await apiRequest({

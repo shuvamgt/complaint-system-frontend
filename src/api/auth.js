@@ -26,15 +26,6 @@ export const loginUser = async (formData) => {
     throw error;
   }
 }
-export const updateUserProfile = async (userData) => {
-  const data = await apiRequest({
-    method: "PUT",
-    url: "/auth/update-profile",
-    data: userData,
-  });
-
-  return data;
-};
 export const changePasswordApi = async (currentPassword, newPassword) => {
   try {
     const data = await apiRequest({
